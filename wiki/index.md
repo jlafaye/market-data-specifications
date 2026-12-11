@@ -40,6 +40,8 @@ Catalog of all wiki pages. Updated on every ingest.
 - [timestamp-resolution-comparison](timestamp-resolution-comparison.md): timestamp width, epoch, resolution and event/packet times across ITCH, EOBI, CME MDP 3.0 and OPRA.
 - [itch-vs-eobi-comparison](itch-vs-eobi-comparison.md): side-by-side of the two feeds.
 
+- [us-sip-sale-conditions](us-sip-sale-conditions.md): UTP (UTDF) vs CTS sale condition codes with their effect on last/high/low/open/volume.
+
 ## Analyses
 - [us-equities-block-trades-and-rpi](us-equities-block-trades-and-rpi.md): how block trades and retail price improvement show up (or not) in ITCH, PITCH and the SIPs.
 

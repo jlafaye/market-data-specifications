@@ -44,3 +44,6 @@ Append-only. Format: `## [YYYY-MM-DD] <ingest|query|lint> | <title>`
 - Created: utp-sip-data-feed, cta-sip-cts-cqs-pillar, us-equities-block-trades-and-rpi (analysis, answers the 2026-12-11 query), sources/sip-specs. Updated: index.md, timestamp-resolution-comparison.
 - Finding: no explicit block-trade flag in UTDF/CTS; closest code is `K` (CTS Rule 127/155; UTP Rule 155). Retail interest indicators (A/B/C) exist on UQDF and CQS quotes.
 - Open: CQS/UTP quote layouts and appendages, CTA ETH variants, MoldUDP64, UTP 4.1 vs earlier versions.
+
+## [2026-12-11] query | US SIP sale condition code table
+- Created: us-sip-sale-conditions (comparison table, UTP vs CTS, from utp-sip-data-feed and cta-sip-cts-cqs-pillar sources). Updated: utp-sip-data-feed, cta-sip-cts-cqs-pillar, us-equities-block-trades-and-rpi, index.md.
