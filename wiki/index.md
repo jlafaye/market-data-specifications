@@ -7,6 +7,10 @@ Catalog of all wiki pages. Updated on every ingest.
 - [eurex-t7-eobi](eurex-t7-eobi.md): Eurex/Xetra T7 Enhanced Order Book Interface 8.0, order-level derivatives + cash feed.
 - [opra-pillar](opra-pillar.md): OPRA consolidated US options feed v6.4c: block framing, sequencing, retransmission, failure recovery, schedule.
 - [cboe-trf-boe-2](cboe-trf-boe-2.md): Cboe Europe TRF Binary Order Entry v2.0.40 (post-trade reporting over TCP; session, headers, trade capture messages, DateTime). Not a market data feed.
+- [cboe-us-multicast-pitch](cboe-us-multicast-pitch.md): Cboe US Multicast PITCH 2.41.87: BZX (BATS), BYX, EDGX, EDGA equities + options; framing, time model, order/trade/auction messages.
+- [cboe-europe-aggregated-depth-feed](cboe-europe-aggregated-depth-feed.md): Cboe Europe Aggregated Depth Feed 1.0.7 (RTS 1/2 tape over Kafka; BXE/CXE/DXE, APA incl. BOTC and CAPA).
+- [sse-mdgw-binary-step](sse-mdgw-binary-step.md): Shanghai Stock Exchange market data gateway (IS120) BINARY and STEP 0.63 (Chinese-language spec).
+- [szse-mdgw-binary-step](szse-mdgw-binary-step.md): Shenzhen Stock Exchange market data Binary 1.15 and STEP/FAST 1.16 (Chinese-language spec).
 - [cme-mdp-3-0](cme-mdp-3-0.md): CME MDP 3.0 services/features overview (SBE, packet/message headers, timestamps, MBOFD, trade summary, recovery); Core schema field tables not yet ingested.
 
 ## Messages, Fields & Enums
@@ -44,3 +48,7 @@ _(none yet)_
 - [cme-mdp-3-0-child-pages](sources/cme-mdp-3-0-child-pages.md)
 - [opra-pillar-output-spec-6-4c](sources/opra-pillar-output-spec-6-4c.md)
 - [cboe-trf-boe-2-spec](sources/cboe-trf-boe-2-spec.md)
+- [cboe-us-multicast-pitch-spec](sources/cboe-us-multicast-pitch-spec.md)
+- [cboe-europe-aggregated-depth-feed-spec](sources/cboe-europe-aggregated-depth-feed-spec.md)
+- [sse-mdgw-spec](sources/sse-mdgw-spec.md)
+- [szse-mdgw-spec](sources/szse-mdgw-spec.md)

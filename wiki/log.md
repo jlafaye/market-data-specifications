@@ -32,3 +32,9 @@ Append-only. Format: `## [YYYY-MM-DD] <ingest|query|lint> | <title>`
 ## [2026-12-11] lint | Wikilinks converted to GitHub-compatible relative links
 - Replaced all `[[page]]` links (152) with `[page](page.md)` / `[page](../page.md)` across wiki/; no broken targets found.
 - Updated CLAUDE.md page convention accordingly.
+
+## [2026-12-11] ingest | Cboe US PITCH, Cboe Europe Aggregated Depth Feed (BOTC), SSE MDGW, SZSE Binary/STEP
+- Sources: raw/Cboe_US_Equities_Options_Multicast_PITCH_Specification.pdf (v2.41.87, 118 pp; skipped GRP/spin field tables, address tables, options detail), raw/Cboe_Europe_RTS_Realtime_Feed_Specification.pdf (v1.0.7, read in full), raw/SSE_IS120_BINARY_Interface_Spec_v0.63.pdf and raw/SSE_IS120_STEP_Interface_Spec_v0.63.pdf (Chinese; STEP skimmed), raw/SZSE_Binary_Market_Data_Interface_Spec_v1.15.pdf and raw/SZSE_STEP_Market_Data_Interface_Spec_v1.16.pdf (Chinese; STEP skimmed).
+- Created: cboe-us-multicast-pitch, cboe-europe-aggregated-depth-feed, sse-mdgw-binary-step, szse-mdgw-binary-step and four sources/ summaries. Updated: index.md, timestamp-resolution-comparison.
+- Mapping used: BATS = BZX, BATSY = BYX, DirectEdge X/Y = EDGX/EDGA; "Europe tape (BOTC)" = Cboe Aggregated Depth Feed (BOTC = Cboe UK APA segment). Cboe Europe Multicast PITCH 6.70 was downloaded but not ingested (not requested).
+- Open: SSE stock tick-by-tick delivery not in the Binary volume; SZSE/SSE time zones; BXE lit MIC inconsistency in the Europe spec; PITCH BYX/EDGA date anchor; later SZSE spec versions to be confirmed.

@@ -1,7 +1,7 @@
 ---
 type: comparison
 tags: [timestamps, latency, itch, eobi, cme, opra]
-sources: [raw/NQTVITCHSpecification.pdf, raw/T7_EOBI_Manual_v.8.0.4.pdf, raw/OPRA_Pillar_Output_Specification.pdf, raw/cme-mdp-3-0-sbe-technical-headers.html, raw/cme-mdp-3-0-trade-summary.html]
+sources: [raw/Cboe_US_Equities_Options_Multicast_PITCH_Specification.pdf, raw/Cboe_Europe_RTS_Realtime_Feed_Specification.pdf, raw/SSE_IS120_BINARY_Interface_Spec_v0.63.pdf, raw/SZSE_Binary_Market_Data_Interface_Spec_v1.15.pdf, raw/NQTVITCHSpecification.pdf, raw/T7_EOBI_Manual_v.8.0.4.pdf, raw/OPRA_Pillar_Output_Specification.pdf, raw/cme-mdp-3-0-sbe-technical-headers.html, raw/cme-mdp-3-0-trade-summary.html]
 spec_version: "ITCH 5.0; EOBI 8.0.4; OPRA 6.4c; CME MDP 3.0 (Confluence, 2024-2025)"
 updated: 2026-12-10
 ---
@@ -29,3 +29,15 @@ Pages: [nasdaq-totalview-itch](nasdaq-totalview-itch.md), [t7-timestamps](t7-tim
 
 ## Addendum: Cboe TRF BOE 2.0.40 (order entry / trade reporting, not a feed)
 `DateTime` is 8 bytes, ns since the UNIX epoch UTC, little-endian, like CME and EOBI. But the spec says fields with microsecond precision carry a zero ns part on output ("only accurate to microseconds"), while `TransactionTime` (matching-engine event time) is labelled "nanosecond precision" in the same document; unresolved in the source. See [cboe-trf-boe-2](cboe-trf-boe-2.md).
+
+## Addendum 2: Cboe PITCH, Cboe Europe tape, SSE, SZSE (added 2026-12-11)
+| | Cboe US PITCH 2.41 (BZX, BYX, EDGX, EDGA) | Cboe Europe Aggregated Depth Feed 1.0.7 | SSE MDGW 0.63 (Binary) | SZSE Binary 1.15 |
+|---|---|---|---|---|
+| Resolution | ns (offset), s (anchor) | **microsecond** (ISO text) | **millisecond** | **millisecond** |
+| Representation | `Time` message (seconds since ET midnight) + per-message 4-byte ns offset since last `Time`; epoch seconds in `Time`/`Time Reference` on BZX/EDGX | text `YYYY-MM-DD HH:MM:SS.ffffff` | uint64 `YYYYMMDDHHmmSSsss`; `HHMMSSsss` (uint32) in body | Int64 `YYYYMMDDHHMMSSsss` in body |
+| Per message | yes (offset) | yes (update/trading/publication time) | header `SendingTime` (exchange time); body `LastUpdateTime`/`TransactTime` | body `OrigTime`/`TransactTime`; no header time |
+| Packet/frame time | none (frame has `Hdr Sequence` only) | `Publication Date and Time` per record | `SendingTime` | none |
+| Time zone | Eastern (anchor), epoch UTC where present | not stated | exchange time, zone not stated | not stated |
+| Byte order | little-endian | n/a (text) | big-endian | big-endian |
+
+Notes: the Europe tape was changed from nanoseconds to microseconds in its v1.0.4. PITCH on BYX/EDGA is not documented with an epoch anchor in the pages read. Chinese feeds publish milliseconds, three orders below the other binary feeds. Pages: [cboe-us-multicast-pitch](cboe-us-multicast-pitch.md), [cboe-europe-aggregated-depth-feed](cboe-europe-aggregated-depth-feed.md), [sse-mdgw-binary-step](sse-mdgw-binary-step.md), [szse-mdgw-binary-step](szse-mdgw-binary-step.md).
