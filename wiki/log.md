@@ -1,0 +1,30 @@
+# Log
+
+Append-only. Format: `## [YYYY-MM-DD] <ingest|query|lint> | <title>`
+
+## [2026-12-10] init | Wiki bootstrapped
+- Created CLAUDE.md schema, wiki/index.md, wiki/log.md, raw/ and wiki/sources/ directories.
+
+## [2026-12-10] ingest | Nasdaq TotalView-ITCH 5.0 and Eurex T7 EOBI 8.0.4
+- Sources: raw/NQTVITCHSpecification.pdf (36 pp, read in full), raw/T7_EOBI_Manual_v.8.0.4.pdf (97 pp, read in full via text; figures not viewed).
+- Created protocol pages: nasdaq-totalview-itch, eurex-t7-eobi.
+- Created message/enum pages: itch-message-catalog, itch-order-and-trade-messages, itch-system-and-stock-messages, itch-reference-codes, eobi-message-catalog, eobi-datagram-and-data-types, eobi-order-book-messages, eobi-trade-and-request-messages, eobi-state-and-reference-messages, eobi-snapshot-and-recovery, eobi-enums.
+- Created concept/comparison pages: order-book-reconstruction, t7-timestamps, itch-vs-eobi-comparison.
+- Created source summaries: sources/nasdaq-totalview-itch-5-0-spec, sources/t7-eobi-manual-8-0-4.
+- Updated: index.md.
+- Open: message lengths are derived from offsets, not stated in sources; EOBI is release 8.0 (2020), newer releases not covered; ITCH transport (SoupBinTCP, MoldUDP64, Glimpse) not specified in the source.
+
+## [2026-12-10] ingest | CME MDP 3.0 Market Data (Confluence overview page)
+- Source: raw/cme-mdp-3-0-market-data.html (saved via curl; content read via fetch tool, truncated after the Pub/Sub SBE recovery row; sections 2-4 unread).
+- Created: cme-mdp-3-0, sources/cme-mdp-3-0-market-data-page. Updated: index.md.
+- Open: no timestamp info on this page; child pages (Message Specification, SBE, Messaging Concepts, Book Management, Recovery, Channel Guide) not yet fetched.
+
+## [2026-12-10] ingest | OPRA Pillar spec v6.4c and CME MDP 3.0 child pages
+- Sources: raw/OPRA_Pillar_Output_Specification.pdf (85 pp; skipped section 8, App. B, most of App. D); raw/cme-mdp-3-0-*.html (SBE, Message Specification index, SBE Technical Headers, SBE Message Header, Admin Heartbeat, Trade Summary, Book Management, MBOFD Book Management, Recovery, MBP/MBOFD Market Recovery), content read via fetch tool.
+- Created: opra-pillar, opra-messages, timestamp-resolution-comparison, sources/opra-pillar-output-spec-6-4c, sources/cme-mdp-3-0-child-pages. Updated: cme-mdp-3-0, index.md.
+- Open: CME Core schema / template IDs / field tables / MDEntryTime not read; OPRA clock accuracy not stated; CME SendingTime page text mixes ns resolution with us accuracy.
+
+## [2026-12-10] ingest | Cboe Titanium Europe TRF BOE v2.0.40
+- Source: raw/BATS_Europe_TRF_BOE2_Specification.pdf (79 pp; skipped bitfield maps, most optional fields, port attributes, quote and session response tables).
+- Created: cboe-trf-boe-2, sources/cboe-trf-boe-2-spec. Updated: index.md, timestamp-resolution-comparison.
+- Note: order-entry/trade-reporting protocol, not market data; PITCH (where reported trades are published) is not in the sources.

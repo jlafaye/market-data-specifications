@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs the globally installed qmd under bun (node 20 segfaults on its native sqlite module).
+export PATH="$HOME/.bun/bin:$PATH"
+QMD_BIN="$(readlink -f "$(command -v qmd)")"
+exec bun "$(dirname "$QMD_BIN")/../dist/cli/qmd.js" "$@"
