@@ -47,3 +47,6 @@ Append-only. Format: `## [YYYY-MM-DD] <ingest|query|lint> | <title>`
 
 ## [2026-12-11] query | US SIP sale condition code table
 - Created: us-sip-sale-conditions (comparison table, UTP vs CTS, from utp-sip-data-feed and cta-sip-cts-cqs-pillar sources). Updated: utp-sip-data-feed, cta-sip-cts-cqs-pillar, us-equities-block-trades-and-rpi, index.md.
+
+## [2026-12-11] query | SIP trade field code values
+- Added trade field code value tables to utp-sip-data-feed (price change, trade-through exempt, cancel type, as-of action) and cta-sip-cts-cqs-pillar (instrument type, indicators, cancel/error action, stop stock, short sale restriction, held trade, TRF id). Flagged unclear held-trade asterisk footnote.

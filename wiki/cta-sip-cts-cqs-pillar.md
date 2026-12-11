@@ -36,6 +36,19 @@ Codes and their impact on consolidated last/high-low/open and participant statis
 
 Full side-by-side table with UTP: [us-sip-sale-conditions](us-sip-sale-conditions.md).
 
+## Trade field code values (field descriptions pp.65-94)
+- **Instrument Type:** `0` CTA eligible equity, `1` local issue, `2` corporate bond, `3` government bond.
+- **Trade Through Exempt Indicator:** `0` not a trade-through exemption, `1` trade-through exemption (Rule 611). It "will not have an effect on whether a trade qualifies" for high/low/last/open: "Only the Sale Condition determines if a trade qualifies". (Contrast UTP, which uses `X` or space.)
+- **Consolidated High/Low/Last Price Indicator:** `A` none, `B` high, `C` low, `D` last, `E` high and last, `F` low and last, `G` high, low and last, `H` high and low.
+- **Participant Open/High/Low/Last Indicator:** `A` none, `B` high, `C` low, `D` last, `E` high/last, `F` low/last, `G` unused, `H` open, `I` open/high, `J` open/low, `K` open/high/low/last, `L` open/last, `M` open/high/low, `N` open/high/last, `O` open/low/last, `P` high/low, `Q` high/low/last.
+- **Cancel/Error Action:** `1` cancel (buyer and seller agree to cancel), `2` error (a trade that never took place was reported). Corrections are not applied to a cancelled or errored trade; a correction to one must be entered as a new trade.
+- **Stop Stock Indicator:** `0` not applicable, `1` stop stock (execution of an order for which the trading center had guaranteed a price at receipt).
+- **Short Sale Restriction Indicator:** space not in effect, `A` activated, `C` continued, `D` deactivated, `E` in effect (triggered by a 10% drop from the previous close; stays in effect for the rest of the day and the next day).
+- **Held Trade Indicator:** space not applicable; `A`, `B`, `C` as follows (the spec marks the code table with asterisks and a footnote "Indicator Code currently not in use"; which codes it refers to is unclear in the extracted text): `A` held during a primary market halt, not usable as last sale for the participant or consolidated; `B` usable as last sale for the participant only; `C` usable for both participant and consolidated.
+- **Trade Reporting Facility ID:** space not applicable (bonds, local issues, non-TRF trades); `B` FINRA/Nasdaq TRF Chicago, `N` FINRA/NYSE TRF, `T` FINRA/Nasdaq TRF Carteret; other letters are listed as "Not Currently Active".
+- **Seller's Sale Days:** 2 to 60 days (byte). **IPO** flag and **Test** flag: `0`/`1`.
+- **Participant ID** (used in `Last Participant ID`): see the list above.
+
 ## CQS quote messages (category `Q`)
 Short/long quote formats, round lot quotes with optional odd lot information (new types `P` short, `K` long), FINRA ADF quote with FINRA BBO, odd lot quotes (`R` short, `M` long, `T` extended), NBBO and Best Odd Lot Order (BOLO) appendages, odd lot price level appendages. Since 2025-11-03 under the Reg NMS amendment, size fields are in **shares, not lots**.
 **Retail Interest Indicator** (CQS field, 1 byte Char; present in several quote layouts): "When Retail Price Improvement (RPI) interest is priced better than the Protected Best Bid or Offer (PBBO) by a minimum of $0.001, an indication of interest on the Bid, Offer, or both ... will identify that interest will be eligible to interact with incoming Retail Order interest." Values: space not applicable, `A` retail interest on bid quote, `B` on offer quote, `C` on both. (Note: the UTP spec defines the same codes as `A` bid, `B` ask, `C` both.)

@@ -40,6 +40,14 @@ Source: `raw/UTP_Data_Feed_Services_Specification_v4.1.pdf` (61 pp; read §1-3 i
 **Long (`TN`, 81 bytes):** `symbol` @37 (11), `tradeId` @48, `price` @56 (8, 6 decimals), `volume` @64 (8), `trcond` @72 (4), `tradeThrExempt` @76, `saleDays` @77 (2; seller's sale days when condition `R`), price change indicators @79-80.
 `tradeId` is unique per (orig, subMarketId, symbol, session). Cancel/Error `TO` (146 bytes) and Correction `TP` (176 bytes) carry the original trade fields plus refreshed consolidated and participant high/low/last/volume; Prior Day As-Of `TQ`.
 
+## Trade field code values (§3.10-3.16)
+- **Consolidated Price Change Indicator** (`consPriceChangeInd`) and **Participant Price Change Indicator** (`partPriceChangeInd`), same bit pattern: `0` no prices changed, `1` last, `2` low, `3` last and low, `4` high, `5` last and high, `6` high and low, `7` all (consolidated or participant respectively).
+- **Trade Through Exempt** (`tradeThrExempt`): `X` = Rule 611 trade-through exempt, space = not exempt.
+- **Trade Cancel Type** (`cancelType`, `TO`): `C` cancel, `E` error.
+- **As-Of Action** (`asOfAction`, `TQ`): `A` as-of trade addition, `C` as-of trade cancel.
+- **Market Center Close Indicator:** `M` closing price based on an `M` sale condition transaction, space otherwise. **Special Condition** (closing summary): `O` one-sided NBBO at close, `H` halt in effect at close, `M` no eligible quotes at close, space none.
+- `saleDays` (seller's sale days) is set only when the sale condition is `R`; otherwise zero.
+
 ## Sale Condition (§3.14, pp.47-52): the four-byte field
 Byte 1 **Settlement type**: `@` regular, `C` cash, `N` reserved, `R` seller, `Y` yellow flag. Byte 2 **Reason for trade-through exemption**: `F` intermarket sweep, `O` opening prints, `4` derivatively priced, `5` re-opening prints, `6` closing prints, `7` qualified contingent trade, `8` placeholder 611 exempt, `9` corrected consolidated close (listing market only, volume 0). Byte 3 **Extended hours / sold**: `T` Form T, `L` sold last, `Z` sold (out of sequence), `U` extended hours sold out of sequence. Byte 4 **SRO trade detail**: `1` stopped stock, `A` acquisition, `B` bunched, `D` distribution, `E` placeholder, `G` bunched sold, `H` price variation, **`I` odd lot trade**, `K` Rule 155 (AMEX), `M` official close, `P` prior reference price, `Q` official open, `S` split, `V` contingent, `W` average price, `X` cross/periodic auction. Unused bytes are spaces.
 Effect on statistics (matrix §3.14.2): `C`, `H`, `I`, `R`, `T`, `U`, `V`, `W`, `7` update volume only (no high/low/last); `M` and `Q` affect only the market center's own close/open; `G`, `P`, `Z`, `4` update high/low but last only if it is the first or only last-sale-eligible trade; `X` and regular sales update everything. With several conditions, any "No" wins. `Trade Through Exempt` flag `X` = Rule 611 exempt, restricting byte combinations (§3.14.4).
