@@ -1,7 +1,7 @@
 ---
 type: comparison
 tags: [timestamps, latency, itch, eobi, cme, opra]
-sources: [raw/Cboe_US_Equities_Options_Multicast_PITCH_Specification.pdf, raw/Cboe_Europe_RTS_Realtime_Feed_Specification.pdf, raw/SSE_IS120_BINARY_Interface_Spec_v0.63.pdf, raw/SZSE_Binary_Market_Data_Interface_Spec_v1.15.pdf, raw/NQTVITCHSpecification.pdf, raw/T7_EOBI_Manual_v.8.0.4.pdf, raw/OPRA_Pillar_Output_Specification.pdf, raw/cme-mdp-3-0-sbe-technical-headers.html, raw/cme-mdp-3-0-trade-summary.html]
+sources: [raw/UTP_Data_Feed_Services_Specification_v4.1.pdf, raw/CTS_Pillar_Output_Specification_v2.11b.pdf, raw/Cboe_US_Equities_Options_Multicast_PITCH_Specification.pdf, raw/Cboe_Europe_RTS_Realtime_Feed_Specification.pdf, raw/SSE_IS120_BINARY_Interface_Spec_v0.63.pdf, raw/SZSE_Binary_Market_Data_Interface_Spec_v1.15.pdf, raw/NQTVITCHSpecification.pdf, raw/T7_EOBI_Manual_v.8.0.4.pdf, raw/OPRA_Pillar_Output_Specification.pdf, raw/cme-mdp-3-0-sbe-technical-headers.html, raw/cme-mdp-3-0-trade-summary.html]
 spec_version: "ITCH 5.0; EOBI 8.0.4; OPRA 6.4c; CME MDP 3.0 (Confluence, 2024-2025)"
 updated: 2026-12-10
 ---
@@ -41,3 +41,14 @@ Pages: [nasdaq-totalview-itch](nasdaq-totalview-itch.md), [t7-timestamps](t7-tim
 | Byte order | little-endian | n/a (text) | big-endian | big-endian |
 
 Notes: the Europe tape was changed from nanoseconds to microseconds in its v1.0.4. PITCH on BYX/EDGA is not documented with an epoch anchor in the pages read. Chinese feeds publish milliseconds, three orders below the other binary feeds. Pages: [cboe-us-multicast-pitch](cboe-us-multicast-pitch.md), [cboe-europe-aggregated-depth-feed](cboe-europe-aggregated-depth-feed.md), [sse-mdgw-binary-step](sse-mdgw-binary-step.md), [szse-mdgw-binary-step](szse-mdgw-binary-step.md).
+
+## Addendum 3: US SIP feeds (added 2026-12-11)
+| | UTP SIP 4.1 (UTDF/UQDF) | CTA SIP 2.11b (CTS/CQS) |
+|---|---|---|
+| Resolution | ns | ns |
+| Representation | `long`, nanoseconds since the UNIX epoch (`sipTime`, `timestamp1`, `timestamp2`) | pair of 4-byte integers: seconds since epoch + nanosecond part (`Timestamp 1`, `Timestamp 2`, `SIP Block Timestamp`) |
+| Per message | `sipTime` (SIP output time), `timestamp1` (participant time), `timestamp2` (FINRA time, trades) | `Timestamp 1` in every message header; `Timestamp 2` in trades |
+| Block/packet time | none (MoldUDP64 framing, not in sources) | `SIP Block Timestamp`, 8 bytes, in the 20-byte block header |
+| Stated accuracy | exchange clocks within 100 microseconds or better | same, and "sub-microsecond precision" for the SIP clock sync |
+| Byte order | big-endian | big-endian |
+The SIP timestamps combine an exchange publication time (`timestamp1` / `Timestamp 1`) with the SIP's own processing time, so SIP latency is `sipTime - timestamp1` (UTP) or `SIP Block Timestamp - Timestamp 1` (CTA); derivation, not stated by the sources. Pages: [utp-sip-data-feed](utp-sip-data-feed.md), [cta-sip-cts-cqs-pillar](cta-sip-cts-cqs-pillar.md).

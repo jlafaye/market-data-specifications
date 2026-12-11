@@ -38,3 +38,9 @@ Append-only. Format: `## [YYYY-MM-DD] <ingest|query|lint> | <title>`
 - Created: cboe-us-multicast-pitch, cboe-europe-aggregated-depth-feed, sse-mdgw-binary-step, szse-mdgw-binary-step and four sources/ summaries. Updated: index.md, timestamp-resolution-comparison.
 - Mapping used: BATS = BZX, BATSY = BYX, DirectEdge X/Y = EDGX/EDGA; "Europe tape (BOTC)" = Cboe Aggregated Depth Feed (BOTC = Cboe UK APA segment). Cboe Europe Multicast PITCH 6.70 was downloaded but not ingested (not requested).
 - Open: SSE stock tick-by-tick delivery not in the Binary volume; SZSE/SSE time zones; BXE lit MIC inconsistency in the Europe spec; PITCH BYX/EDGA date anchor; later SZSE spec versions to be confirmed.
+
+## [2026-12-11] ingest | US SIP specs: UTP v4.1, CTS and CQS Pillar v2.11b
+- Sources: raw/UTP_Data_Feed_Services_Specification_v4.1.pdf, raw/CTS_Pillar_Output_Specification_v2.11b.pdf, raw/CQS_Pillar_Output_Specification_v2.11b.pdf (partial reads; admin/control/summary messages, appendages and appendices skipped).
+- Created: utp-sip-data-feed, cta-sip-cts-cqs-pillar, us-equities-block-trades-and-rpi (analysis, answers the 2026-12-11 query), sources/sip-specs. Updated: index.md, timestamp-resolution-comparison.
+- Finding: no explicit block-trade flag in UTDF/CTS; closest code is `K` (CTS Rule 127/155; UTP Rule 155). Retail interest indicators (A/B/C) exist on UQDF and CQS quotes.
+- Open: CQS/UTP quote layouts and appendages, CTA ETH variants, MoldUDP64, UTP 4.1 vs earlier versions.

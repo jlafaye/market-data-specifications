@@ -7,6 +7,8 @@ Catalog of all wiki pages. Updated on every ingest.
 - [eurex-t7-eobi](eurex-t7-eobi.md): Eurex/Xetra T7 Enhanced Order Book Interface 8.0, order-level derivatives + cash feed.
 - [opra-pillar](opra-pillar.md): OPRA consolidated US options feed v6.4c: block framing, sequencing, retransmission, failure recovery, schedule.
 - [cboe-trf-boe-2](cboe-trf-boe-2.md): Cboe Europe TRF Binary Order Entry v2.0.40 (post-trade reporting over TCP; session, headers, trade capture messages, DateTime). Not a market data feed.
+- [utp-sip-data-feed](utp-sip-data-feed.md): UTP SIP (UTDF trades, UQDF quotes) v4.1 for Nasdaq-listed securities; header, trade messages, sale conditions, retail interest code.
+- [cta-sip-cts-cqs-pillar](cta-sip-cts-cqs-pillar.md): CTA SIP CTS (trades) and CQS (quotes) Pillar multicast output v2.11b for Tape A/B; block header, Timestamp 1, sale conditions, retail interest indicator.
 - [cboe-us-multicast-pitch](cboe-us-multicast-pitch.md): Cboe US Multicast PITCH 2.41.87: BZX (BATS), BYX, EDGX, EDGA equities + options; framing, time model, order/trade/auction messages.
 - [cboe-europe-aggregated-depth-feed](cboe-europe-aggregated-depth-feed.md): Cboe Europe Aggregated Depth Feed 1.0.7 (RTS 1/2 tape over Kafka; BXE/CXE/DXE, APA incl. BOTC and CAPA).
 - [sse-mdgw-binary-step](sse-mdgw-binary-step.md): Shanghai Stock Exchange market data gateway (IS120) BINARY and STEP 0.63 (Chinese-language spec).
@@ -39,7 +41,7 @@ Catalog of all wiki pages. Updated on every ingest.
 - [itch-vs-eobi-comparison](itch-vs-eobi-comparison.md): side-by-side of the two feeds.
 
 ## Analyses
-_(none yet)_
+- [us-equities-block-trades-and-rpi](us-equities-block-trades-and-rpi.md): how block trades and retail price improvement show up (or not) in ITCH, PITCH and the SIPs.
 
 ## Sources
 - [nasdaq-totalview-itch-5-0-spec](sources/nasdaq-totalview-itch-5-0-spec.md)
@@ -52,3 +54,4 @@ _(none yet)_
 - [cboe-europe-aggregated-depth-feed-spec](sources/cboe-europe-aggregated-depth-feed-spec.md)
 - [sse-mdgw-spec](sources/sse-mdgw-spec.md)
 - [szse-mdgw-spec](sources/szse-mdgw-spec.md)
+- [sip-specs](sources/sip-specs.md)
