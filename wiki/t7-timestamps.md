@@ -33,4 +33,4 @@ Release 8.0 change: "Matching Engine-In timestamp" wording referring to `TrdRegT
 A modified order loses priority (new priority timestamp) if its price, quantity (increase) or order type changes; for quotes `QuoteResponseID` in `MassQuoteResponse` carries the priority timestamp of the quote side and `MassActionReportID` in `QuoteActivationResponse` the transaction timestamp. If priority is unchanged, ETI provides no `ExecID`.
 A match across several price levels is one *matching event* with several *match steps*; each has a `TrdMatchID` unique per product per business day.
 
-Related: [[eurex-t7-eobi]], [[itch-vs-eobi-comparison]].
+Related: [eurex-t7-eobi](eurex-t7-eobi.md), [itch-vs-eobi-comparison](itch-vs-eobi-comparison.md).

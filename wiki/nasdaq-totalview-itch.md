@@ -13,17 +13,17 @@ Outbound-only, order-level (full depth) market data feed for equities traded on 
 Spec: "Nasdaq TotalView-ITCH 5.0", 36-page PDF (doc footer numbering runs "PAGE 2…PAGE 34"; the table of contents lists section numbers 1.x, but the revision log refers to the same sections as 4.x, an inconsistency in the source).
 
 ## What the feed carries
-- Order lifecycle: [[itch-order-and-trade-messages]] (Add, Execute, Cancel, Delete, Replace, Trade, Cross, Broken Trade).
-- Administrative / stock-level messages: [[itch-system-and-stock-messages]] (system events, stock directory, trading action, Reg SHO, market participant position, MWCB, IPO quoting, LULD collar, operational halt).
+- Order lifecycle: [itch-order-and-trade-messages](itch-order-and-trade-messages.md) (Add, Execute, Cancel, Delete, Replace, Trade, Cross, Broken Trade).
+- Administrative / stock-level messages: [itch-system-and-stock-messages](itch-system-and-stock-messages.md) (system events, stock directory, trading action, Reg SHO, market participant position, MWCB, IPO quoting, LULD collar, operational halt).
 - Auction data: NOII (Net Order Imbalance Indicator), RPII (retail interest), Direct Listing with Capital Raise price discovery.
-- Code tables and appendices: [[itch-reference-codes]].
-- Full per-message index: [[itch-message-catalog]].
+- Code tables and appendices: [itch-reference-codes](itch-reference-codes.md).
+- Full per-message index: [itch-message-catalog](itch-message-catalog.md).
 
 ## Architecture (doc p.3)
 - Series of **sequenced, variable-length messages**; length depends on message type. Sequencing/delivery is delegated to a higher-level transport.
 - Three transport options: **SoupBinTCP**, **compressed via SoupBinTCP**, **MoldUDP64**. The transport protocols are *not* specified in this document.
 - **FPGA version**: broadcast from Carteret, NJ over **MoldUDP64 only**; requires a 10 Gb or 40 Gb connection; payload identical to software version and messages in the same order; GLIMPSE service provides current-book retransmission; the software feed can be used for fault tolerance/DR (p.4).
-- **Stock Locate**: a 2-byte integer assigned per instrument per day, starting at 1, announced in [[itch-system-and-stock-messages]] Stock Directory; stable intraday but *not* stable across days. Meant as an array index. Present at the same offset (1) in all messages; `0` for messages that are not stock-dependent.
+- **Stock Locate**: a 2-byte integer assigned per instrument per day, starting at 1, announced in [itch-system-and-stock-messages](itch-system-and-stock-messages.md) Stock Directory; stable intraday but *not* stable across days. Meant as an array index. Present at the same offset (1) in all messages; `0` for messages that are not stock-dependent.
 
 ## Data types (doc p.4)
 - Integers: **big-endian** (network byte order), unsigned unless noted.
@@ -40,7 +40,7 @@ Spec: "Nasdaq TotalView-ITCH 5.0", 36-page PDF (doc footer numbering runs "PAGE 
 - A Broken Trade refers to a Match Number; trade breaks are final.
 
 ## Session flow (System Event codes)
-`O` start of messages → `S` start of system hours → `Q` start of market hours → `M` end of market hours → `E` end of system hours → `C` end of messages. Broken Trade and Order Delete may still arrive after `E`. See [[itch-reference-codes]].
+`O` start of messages → `S` start of system hours → `Q` start of market hours → `M` end of market hours → `E` end of system hours → `C` end of messages. Broken Trade and Order Delete may still arrive after `E`. See [itch-reference-codes](itch-reference-codes.md).
 
 ## Version history highlights (Appendix A, p.22–29)
 - 2023-04-28: Direct Listing with Capital Raise message (`O`); new NOII Imbalance Direction `P` (Paused).
@@ -52,5 +52,5 @@ Spec: "Nasdaq TotalView-ITCH 5.0", 36-page PDF (doc footer numbering runs "PAGE 
 - 2008-10: ITCH 4.0: binary integers, nanosecond timestamps, Order Replace.
 - Removed in later versions: separate seconds/milliseconds timestamp messages (ITCH 3.0 era; now every message has a 6-byte timestamp), RPII "G" renamed "N" (2013-01-08), Trading State `R` and `V` removed.
 
-Comparison with Eurex's feed: [[itch-vs-eobi-comparison]].
+Comparison with Eurex's feed: [itch-vs-eobi-comparison](itch-vs-eobi-comparison.md).
 Spec support contact: clientsuccess@nasdaq.com (doc p.21).

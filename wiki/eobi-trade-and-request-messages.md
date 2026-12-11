@@ -8,10 +8,10 @@ updated: 2026-12-10
 
 # EOBI trade data, request and heartbeat messages (§8.2–8.3, pp.40–50)
 
-Offset convention and types as in [[eobi-order-book-messages]]. Enum values in [[eobi-enums]].
+Offset convention and types as in [eobi-order-book-messages](eobi-order-book-messages.md). Enum values in [eobi-enums](eobi-enums.md).
 
 ## Execution Summary, 13202 (p.41), MarketDataType 12
-Published first when an **incoming** order matched resting orders; individual executions follow ([[eobi-order-book-messages]] Full/Partial Order Execution). Not sent for matches not triggered by an incoming order (e.g. spread books uncrossed after opening auction → synthetic matches).
+Published first when an **incoming** order matched resting orders; individual executions follow ([eobi-order-book-messages](eobi-order-book-messages.md) Full/Partial Order Execution). Not sent for matches not triggered by an incoming order (e.g. spread books uncrossed after opening auction → synthetic matches).
 | Tag | Field | Req | Len | Off | Type | Notes |
 |---|---|---|---|---|---|---|
 | 48 | `SecurityID` | Y | 8 | 8 | signed | initial instrument of the incoming order only |
@@ -48,4 +48,4 @@ Requests market makers to quote. `SecurityID` @8, `LastQty` @16 (N, requested qu
 Cash markets only. If a trading algorithm was involved in any matched order, all executions at that price level get `AlgorithmicTradeIndicator = 1`. In the manual's example (buy 3 @97.32 against 1@97.31, 1@97.32 human, 1@97.32 algo) the 97.31 execution is *not* flagged, the two 97.32 executions are. Auction trades flag the Trade Report likewise.
 
 ## Execution identifiers
-`TrdMatchID` is unique per product per business day (a synthetic match can have several trade records with the same id). It maps to ETI `FillMatchID` (Execution Report), `QuoteEventMatchID` (Quote Execution Report) and `TrdMatchID` (Trade Capture Report). See [[t7-timestamps]].
+`TrdMatchID` is unique per product per business day (a synthetic match can have several trade records with the same id). It maps to ETI `FillMatchID` (Execution Report), `QuoteEventMatchID` (Quote Execution Report) and `TrdMatchID` (Trade Capture Report). See [t7-timestamps](t7-timestamps.md).

@@ -13,4 +13,4 @@ updated: 2026-12-10
 - Read: title/TOC, Document History (pp.4-7), §1-7 (pp.8-65), App. A (skimmed), C, D (first page), E. **Skipped**: §8 field appearances (pp.66-72), App. B traffic distribution tables (pp.74-77), most of App. D BBO examples (pp.80-83).
 - Referenced but not in sources: "Common IP Multicast Distribution Network Recipient Interface Specification" and the Retransmission Users Guide (www.opraplan.com).
 
-Pages: [[opra-pillar]], [[opra-messages]]; comparison [[timestamp-resolution-comparison]].
+Pages: [opra-pillar](../opra-pillar.md), [opra-messages](../opra-messages.md); comparison [timestamp-resolution-comparison](../timestamp-resolution-comparison.md).

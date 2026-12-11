@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # CME MDP 3.0 (Market Data Platform)
 
-Source: [[cme-mdp-3-0-market-data-page]] (overview page only; partial read, see caveat there). Message specifications are only **partly** ingested (framing, SBE headers, trade summary, MBOFD, recovery); the Core schema field tables are not.
+Source: [cme-mdp-3-0-market-data-page](sources/cme-mdp-3-0-market-data-page.md) (overview page only; partial read, see caveat there). Message specifications are only **partly** ingested (framing, SBE headers, trade summary, MBOFD, recovery); the Core schema field tables are not.
 
 Scope per the page: services and features for futures and options, BrokerTec markets and EBS Market on CME Globex. CME may update Globex SBE schemas and add channels/groups (see its "Pending Client System Impacts" page).
 
@@ -29,7 +29,7 @@ Scope per the page: services and features for futures and options, BrokerTec mar
 - Recovery: UDP recovery services available; conflated TCP recovery not available; Pub/Sub SBE recovery row truncated.
 
 ## Packet and message framing (SBE)
-Sources: [[cme-mdp-3-0-child-pages]] (`raw/cme-mdp-3-0-sbe.html`, `raw/cme-mdp-3-0-sbe-technical-headers.html`, `raw/cme-mdp-3-0-sbe-message-header.html`).
+Sources: [cme-mdp-3-0-child-pages](sources/cme-mdp-3-0-child-pages.md) (`raw/cme-mdp-3-0-sbe.html`, `raw/cme-mdp-3-0-sbe-technical-headers.html`, `raw/cme-mdp-3-0-sbe-message-header.html`).
 - SBE, little-endian ("CME SBE version 1.0 little-endian - value 0xCAFE"); timestamps are numeric, not strings.
 - **UDP binary packet header** (Real-Time, Market Recovery, Instrument Recovery feeds): `MsgSeqNum` uInt32 (packet sequence, per channel, resets weekly, max 4294967295); `SendingTime` uInt64 ("UTC Time of message transmission by the Gateway").
 - **TCP conflated technical header**: `encodingType` (`0xCAFE`), `MsgSeqNum` uInt32 (per connection), `SendingTime` uInt64 ("by the MD Gateway").
@@ -52,4 +52,4 @@ Update actions via `37708` `OrderUpdateAction` or `279` `MDUpdateAction`: 0 New,
 ## Recovery (`raw/cme-mdp-3-0-recovery.html`, `raw/cme-mdp-3-0-mbp-mbofd-market-recovery.html`)
 Process both A and B incremental UDP feeds; detect gaps with packet `MsgSeqNum`. Market Recovery: `35=W` Snapshot Full Refresh looped on the recovery feed (templates `SnapshotFullRefresh`, and for MBOFD also `SnapshotFullRefreshOrderBook`; chunking `37709` `NoChunks` / `37710` `CurrentChunk`; `911` `TotNumReports` grows when a snapshot is added). Sync rule: queue incrementals, per instrument compare snapshot `369` `LastMsgSeqNumProcessed` with the incremental packet sequence; drop queued updates with a lower number; if the same `SecurityID` appears in both compare `60` `TransactTime`, and wait for another cycle if unequal. Other services: TCP Recovery, Instrument Recovery, Natural Refresh (MBP) - pages not read.
 
-Related: [[timestamp-resolution-comparison]], [[eurex-t7-eobi]], [[nasdaq-totalview-itch]], [[order-book-reconstruction]].
+Related: [timestamp-resolution-comparison](timestamp-resolution-comparison.md), [eurex-t7-eobi](eurex-t7-eobi.md), [nasdaq-totalview-itch](nasdaq-totalview-itch.md), [order-book-reconstruction](order-book-reconstruction.md).

@@ -16,7 +16,7 @@ interlinked markdown and kept current, rather than re-derived from raw documents
 
 ## Page conventions
 
-- One topic per file, kebab-case filename (`wiki/itch-add-order-message.md`). Link with `[[page-name]]`.
+- One topic per file, kebab-case filename (`wiki/itch-add-order-message.md`). Link with standard relative markdown links, `[page-name](page-name.md)` (from `wiki/sources/` use `../page-name.md`), so they render on GitHub; do not use `[[wikilinks]]`.
 - Page types: `protocol`, `venue`, `vendor`, `message`, `field`, `enum`, `concept`, `comparison`, `source-summary`, `analysis`.
 - Frontmatter on every page:
   ```

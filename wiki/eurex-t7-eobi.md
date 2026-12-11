@@ -19,7 +19,7 @@ Deutsche Börse Group's full-depth, un-netted, order-level market data interface
 - Transport: UDP multicast, **"Live-Live"** dual feeds (**Service A / Service B**, identical content), **out-of-band** snapshot channel separate from the incremental channel. MTU max **1372 bytes** per transmission unit.
 - Even partitions publish on Service A first then B; odd partitions B then A (by `PartitionID`).
 - Unlike T7 EMDI/MDI/RDI: no `SenderCompID`; packet sequence numbers increment per channel only; `MarketSegmentID` only in the packet header.
-- Reference data (multicast addresses, ports, book type) comes from T7 RDI / T7 RDF; see [[eobi-snapshot-and-recovery]].
+- Reference data (multicast addresses, ports, book type) comes from T7 RDI / T7 RDF; see [eobi-snapshot-and-recovery](eobi-snapshot-and-recovery.md).
 
 ## Sequencing
 - **Packet sequence** `ApplSeqNum` (packet header): contiguous per EOBI channel (service A and B identical numbering), used to detect duplicates and gaps.
@@ -27,21 +27,21 @@ Deutsche Börse Group's full-depth, un-netted, order-level market data interface
 - `templateID` in each message header identifies the layout and determines the fixed message size.
 
 ## Document map
-- Header/datagram/data types: [[eobi-datagram-and-data-types]]
-- Template IDs and message index: [[eobi-message-catalog]]
-- Order book messages: [[eobi-order-book-messages]]
-- Trades, executions, requests: [[eobi-trade-and-request-messages]]
-- State and reference messages: [[eobi-state-and-reference-messages]]
-- Snapshot cycle, recovery, availability by product state: [[eobi-snapshot-and-recovery]]
-- Enumerations: [[eobi-enums]]
-- Timestamps: [[t7-timestamps]]
-- Versus Nasdaq ITCH: [[itch-vs-eobi-comparison]]
+- Header/datagram/data types: [eobi-datagram-and-data-types](eobi-datagram-and-data-types.md)
+- Template IDs and message index: [eobi-message-catalog](eobi-message-catalog.md)
+- Order book messages: [eobi-order-book-messages](eobi-order-book-messages.md)
+- Trades, executions, requests: [eobi-trade-and-request-messages](eobi-trade-and-request-messages.md)
+- State and reference messages: [eobi-state-and-reference-messages](eobi-state-and-reference-messages.md)
+- Snapshot cycle, recovery, availability by product state: [eobi-snapshot-and-recovery](eobi-snapshot-and-recovery.md)
+- Enumerations: [eobi-enums](eobi-enums.md)
+- Timestamps: [t7-timestamps](t7-timestamps.md)
+- Versus Nasdaq ITCH: [itch-vs-eobi-comparison](itch-vs-eobi-comparison.md)
 
 ## Visibility of orders (Table 1, §4, p.11)
 Visible in book: regular limit orders, quotes, triggered stop-limit orders, OCO, GFD/GTC/GTD regular orders; market orders (cash products only). Not visible: triggered closing-auction-only orders, untriggered stop market/limit, IOC limit orders, rejected orders.
 
 ## Order identity
-An order is keyed by **(SecurityID, Side, TrdRegTSTimePriority)**. A modification that loses priority yields a new `TrdRegTSTimePriority`; the old one is in `TrdRegTSPrevTimePriority` (see [[eobi-order-book-messages]]). Linking public and private (ETI) data: [[t7-timestamps]].
+An order is keyed by **(SecurityID, Side, TrdRegTSTimePriority)**. A modification that loses priority yields a new `TrdRegTSTimePriority`; the old one is in `TrdRegTSPrevTimePriority` (see [eobi-order-book-messages](eobi-order-book-messages.md)). Linking public and private (ETI) data: [t7-timestamps](t7-timestamps.md).
 
 ## Change log (App. B, pp.94–96) key points for 8.0
 Packet header TemplateID is 13000 (was 13004 in 7.0, 13005 in 7.1); Mass Instrument State Change (MsgType `CO`) introduced; valid value 216 Freeze added to SecurityTradingStatus; Top Of Book added to Pre-Trading and Trading states for Continuous Auction products; Xetra BEST and Systematic Internalizer references removed; `TradeCondition` value 156 renamed "Trading On Terms Of Issue (BC)"; `596 = Special Auction (SA)` replaced `86 = Final Price of Session (V)`; Appendix A.6 (IP TOS classification) added. 7.0 changed all quantities to `QuantityType` (8-byte signed, 4 decimals).

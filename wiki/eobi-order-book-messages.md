@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # EOBI order book messages (§8.4, pp.51–68)
 
-Offsets are from the start of the message (message header `BodyLen`@0, `TemplateID`@2, `MsgSeqNum`@4; body from @8). Types: `PriceType` = 8-byte, 8 decimals; `QuantityType` = 8-byte, 4 decimals; timestamps 8-byte ns since epoch UTC. `Req`: Y required / N optional. See [[eobi-datagram-and-data-types]], enums in [[eobi-enums]].
+Offsets are from the start of the message (message header `BodyLen`@0, `TemplateID`@2, `MsgSeqNum`@4; body from @8). Types: `PriceType` = 8-byte, 8 decimals; `QuantityType` = 8-byte, 4 decimals; timestamps 8-byte ns since epoch UTC. `Req`: Y required / N optional. See [eobi-datagram-and-data-types](eobi-datagram-and-data-types.md), enums in [eobi-enums](eobi-enums.md).
 
 Order key: `(SecurityID, Side, TrdRegTSTimePriority)`.
 
@@ -53,9 +53,9 @@ No explicit message clears earlier BBO/clearing prices; when continuous trading 
 BBO per instrument, published (incremental and snapshot) from post-trading until end-of-day, and for Continuous Auction products also in pre-trading/trading. `TransactTime` @8, `SecurityID` @16, `BidPx` @24, `OfferPx` @32, `BidSize` @40, `OfferSize` @48 (all N).
 
 ## Snapshot Order, 13602 (p.88)
-See [[eobi-snapshot-and-recovery]]. `TrdRegTSTimePriority` @8, `DisplayQty` @16, `Side` @24, `OrdType` @25, `Pad6` @26, `Price` @32; action 5 = Overlay.
+See [eobi-snapshot-and-recovery](eobi-snapshot-and-recovery.md). `TrdRegTSTimePriority` @8, `DisplayQty` @16, `Side` @24, `OrdType` @25, `Pad6` @26, `Price` @32; action 5 = Overlay.
 
 ## Behaviour notes
 - During auctions, derivatives books publish no depth/quantity; cash books may show quantities or even an open book depending on `ClosedBookIndicator` (28874) / `MarketImbalanceIndicator` (28875) in reference data (§4.8).
 - Trade statistics only via snapshots; derive them from executions otherwise (§4.7).
-- Order book reconstruction logic: [[order-book-reconstruction]].
+- Order book reconstruction logic: [order-book-reconstruction](order-book-reconstruction.md).

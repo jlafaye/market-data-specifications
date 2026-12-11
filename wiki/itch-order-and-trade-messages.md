@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # ITCH 5.0: order, trade and auction messages
 
-All messages start with the common header: `Message Type` @0 (1), `Stock Locate` @1 (2), `Tracking Number` @3 (2), `Timestamp` @5 (6, ns since midnight). Offsets below are byte offsets; "Price(4)" = 4-byte integer, 4 implied decimals. Source: `raw/NQTVITCHSpecification.pdf` sections 1.3–1.8 (doc pp.12–20). See [[nasdaq-totalview-itch]] for data types.
+All messages start with the common header: `Message Type` @0 (1), `Stock Locate` @1 (2), `Tracking Number` @3 (2), `Timestamp` @5 (6, ns since midnight). Offsets below are byte offsets; "Price(4)" = 4-byte integer, 4 implied decimals. Source: `raw/NQTVITCHSpecification.pdf` sections 1.3–1.8 (doc pp.12–20). See [nasdaq-totalview-itch](nasdaq-totalview-itch.md) for data types.
 
 ## Add Order, no MPID: `A` (§1.3.1, p.13), 36 bytes
 Order accepted onto the displayable book.
@@ -73,4 +73,4 @@ Only for DLCR securities, once per second after the volatility test passes. `Sto
 - The Cross Trade table in the PDF is titled "Trade Message (Non-Cross)" and the MWCB Status table is titled "MWCB Decline Level Message" (copy/paste errors in the source); I used the message types and field lists.
 - Cross Trade carries `Shares` as 8 bytes while Trade (`P`) carries 4.
 
-Related: [[itch-message-catalog]], [[itch-reference-codes]], [[order-book-reconstruction]].
+Related: [itch-message-catalog](itch-message-catalog.md), [itch-reference-codes](itch-reference-codes.md), [order-book-reconstruction](order-book-reconstruction.md).

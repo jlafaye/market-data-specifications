@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # Cboe Europe TRF Binary Order Entry (TRF BOE) v2
 
-Source: `raw/BATS_Europe_TRF_BOE2_Specification.pdf` (79 pp). Summary: [[cboe-trf-boe-2-spec]].
+Source: `raw/BATS_Europe_TRF_BOE2_Specification.pdf` (79 pp). Summary: [cboe-trf-boe-2-spec](sources/cboe-trf-boe-2-spec.md).
 
 **Scope note:** this is a *participant-to-exchange* TCP protocol for **post-trade reporting** (Trade Reporting Facility / APA, and quotes for the SI service), not a market data feed. It matters for market data because reported trades are published on Cboe's PITCH multicast as off-book trades (the `TradeID` in Trade Capture Confirm "are present in the PITCH Off-Book Trade messages", §4.2.3 p.29). PITCH itself is not in the sources.
 
@@ -59,4 +59,4 @@ Binary (LE unsigned), Signed Binary, **Binary Price** (8 bytes signed, 6 implied
 
 Not ingested in detail: Login Response/Logout/Replay Complete field tables, Quote V2 / Quote Cancel V2 / Quote Status / Reject tables, per-message input and return bitfield maps (§5-6, pp.36-63), the full optional-field list (§7, pp.64-72) and port attributes (§10, pp.75-77).
 
-Related: [[timestamp-resolution-comparison]], [[opra-pillar]].
+Related: [timestamp-resolution-comparison](timestamp-resolution-comparison.md), [opra-pillar](opra-pillar.md).

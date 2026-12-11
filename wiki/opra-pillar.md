@@ -8,9 +8,9 @@ updated: 2026-12-10
 
 # OPRA (Pillar) binary output feed
 
-Source: `raw/OPRA_Pillar_Output_Specification.pdf` (85 pp; sections 1-7 and Appendices A, C, E read; Appendix B traffic distribution tables and section 8 "field appearances" skipped). Message formats: [[opra-messages]]. Source summary: [[opra-pillar-output-spec-6-4c]].
+Source: `raw/OPRA_Pillar_Output_Specification.pdf` (85 pp; sections 1-7 and Appendices A, C, E read; Appendix B traffic distribution tables and section 8 "field appearances" skipped). Message formats: [opra-messages](opra-messages.md). Source summary: [opra-pillar-output-spec-6-4c](sources/opra-pillar-output-spec-6-4c.md).
 
-OPRA is the **consolidated** US listed-options feed: SIAC (processor) merges messages from all participant exchanges, computes the BBO, and multicasts it on numbered lines. It is quote/trade based (no order book, no order-level data), unlike [[nasdaq-totalview-itch]] or [[eurex-t7-eobi]].
+OPRA is the **consolidated** US listed-options feed: SIAC (processor) merges messages from all participant exchanges, computes the BBO, and multicasts it on numbered lines. It is quote/trade based (no order book, no order-level data), unlike [nasdaq-totalview-itch](nasdaq-totalview-itch.md) or [eurex-t7-eobi](eurex-t7-eobi.md).
 
 ## Transport and framing (§3, pp.11-16)
 - One **transmission block** per IP multicast packet: Block Header (21) + Block Data (variable) + optional Block Pad Byte (1, `0x00`, added only when the block length is odd). Max 1,000 bytes per block (§3.01).
@@ -56,4 +56,4 @@ Regular session: Start of Day and Series Mapping 01:30; Open Interest 06:30; Ind
 - 6.4 (2026-06-22): Trading Session Identifier added to Equity and Index Last Sale.
 - Participants added over time: MIAX PEARL (2.4), EMERALD (2.9), MEMX (6.2a), MIAX Sapphire (6.2e), IEX and MX2 (6.3a).
 
-Related: [[opra-messages]], [[timestamp-resolution-comparison]], [[nasdaq-totalview-itch]], [[eurex-t7-eobi]], [[cme-mdp-3-0]].
+Related: [opra-messages](opra-messages.md), [timestamp-resolution-comparison](timestamp-resolution-comparison.md), [nasdaq-totalview-itch](nasdaq-totalview-itch.md), [eurex-t7-eobi](eurex-t7-eobi.md), [cme-mdp-3-0](cme-mdp-3-0.md).

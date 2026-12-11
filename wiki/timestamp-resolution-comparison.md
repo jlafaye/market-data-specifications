@@ -18,7 +18,7 @@ updated: 2026-12-10
 | Event (matching) time | the single timestamp | t7 priority/transaction time, unique per product; plus t3/t3n gateway-in, t5 matching-in | `TransactTime` = start of event processing, shared by the event | none |
 | Stated accuracy | not stated | not stated | `SendingTime` "synced to a master clock to microsecond accuracy" (UDP) | not stated |
 
-Pages: [[nasdaq-totalview-itch]], [[t7-timestamps]], [[eobi-datagram-and-data-types]], [[cme-mdp-3-0]], [[opra-pillar]].
+Pages: [nasdaq-totalview-itch](nasdaq-totalview-itch.md), [t7-timestamps](t7-timestamps.md), [eobi-datagram-and-data-types](eobi-datagram-and-data-types.md), [cme-mdp-3-0](cme-mdp-3-0.md), [opra-pillar](opra-pillar.md).
 
 ## Reading notes
 - All four formats carry nanosecond-resolution fields, but **resolution is not accuracy**: only CME states one (microsecond, via master clock) and the text is on a single wiki page.
@@ -28,4 +28,4 @@ Pages: [[nasdaq-totalview-itch]], [[t7-timestamps]], [[eobi-datagram-and-data-ty
 - CME per-entry times (e.g. `MDEntryTime`) and byte offsets are `TODO: not specified in sources` (child schema pages not read).
 
 ## Addendum: Cboe TRF BOE 2.0.40 (order entry / trade reporting, not a feed)
-`DateTime` is 8 bytes, ns since the UNIX epoch UTC, little-endian, like CME and EOBI. But the spec says fields with microsecond precision carry a zero ns part on output ("only accurate to microseconds"), while `TransactionTime` (matching-engine event time) is labelled "nanosecond precision" in the same document; unresolved in the source. See [[cboe-trf-boe-2]].
+`DateTime` is 8 bytes, ns since the UNIX epoch UTC, little-endian, like CME and EOBI. But the spec says fields with microsecond precision carry a zero ns part on output ("only accurate to microseconds"), while `TransactionTime` (matching-engine event time) is labelled "nanosecond precision" in the same document; unresolved in the source. See [cboe-trf-boe-2](cboe-trf-boe-2.md).

@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # EOBI snapshot channel, recovery and availability
 
-Source: `raw/T7_EOBI_Manual_v.8.0.4.pdf` §4.1, §4.15–4.16, §6, §7.3, §8.7, A.5. Protocol: [[eurex-t7-eobi]].
+Source: `raw/T7_EOBI_Manual_v.8.0.4.pdf` §4.1, §4.15–4.16, §6, §7.3, §8.7, A.5. Protocol: [eurex-t7-eobi](eurex-t7-eobi.md).
 
 ## Snapshot cycle (§7.3, pp.31–33)
 - Snapshot channels are sent periodically between product states Start-Of-Day and Post-End-Of-Day; they stop once all products reach Post-End-Of-Day.

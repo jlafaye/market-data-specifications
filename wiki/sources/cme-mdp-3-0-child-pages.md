@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # CME MDP 3.0 child pages (Confluence, space EPICSANDBOX)
 
-Base URL `https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/<id>`; anonymous access. Raw HTML copies are the Confluence page shells saved with curl; content was read through a fetch tool, so the wiki reflects those extracts. All are children of [[cme-mdp-3-0-market-data-page]].
+Base URL `https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/<id>`; anonymous access. Raw HTML copies are the Confluence page shells saved with curl; content was read through a fetch tool, so the wiki reflects those extracts. All are children of [cme-mdp-3-0-market-data-page](cme-mdp-3-0-market-data-page.md).
 
 | Page | id | Updated | Content used |
 |---|---|---|---|
@@ -25,4 +25,4 @@ Base URL `https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages
 
 **Contradiction flagged:** SBE page says `SendingTime` is nanoseconds since the Unix epoch yet "synced to a master clock to microsecond accuracy" (resolution vs accuracy; not a true contradiction but easy to misread).
 
-Pages: [[cme-mdp-3-0]], [[timestamp-resolution-comparison]].
+Pages: [cme-mdp-3-0](../cme-mdp-3-0.md), [timestamp-resolution-comparison](../timestamp-resolution-comparison.md).

@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # ITCH 5.0: system and stock-related messages
 
-Common header (offsets 0–10): `Message Type`, `Stock Locate` @1 (2), `Tracking Number` @3 (2), `Timestamp` @5 (6). Source: `raw/NQTVITCHSpecification.pdf` §1.1–1.2 (doc pp.4–12). Code values: [[itch-reference-codes]].
+Common header (offsets 0–10): `Message Type`, `Stock Locate` @1 (2), `Tracking Number` @3 (2), `Timestamp` @5 (6). Source: `raw/NQTVITCHSpecification.pdf` §1.1–1.2 (doc pp.4–12). Code values: [itch-reference-codes](itch-reference-codes.md).
 
 ## System Event `S` (§1.1, p.4), 12 bytes
 `Event Code` @11 (1). Stock Locate always 0. Codes: `O` start of messages, `S` start of system hours, `Q` start of market hours, `M` end of market hours, `E` end of system hours, `C` end of messages.
@@ -57,4 +57,4 @@ Stock Locate 0. `Level 1` @11 (8), `Level 2` @19 (8), `Level 3` @27 (8): all `Pr
 ## Operational Halt `h` (§1.2.8, p.12), 21 bytes
 `Stock` @11 (8), `Market Code` @19 (1: `Q` Nasdaq, `B` BX, `X` PSX), `Operational Halt Action` @20 (1: `H` operationally halted on that market, `T` halt lifted, trading resumed). Specific to one market center; does not imply halting elsewhere.
 
-Related: [[nasdaq-totalview-itch]], [[itch-message-catalog]], [[itch-order-and-trade-messages]].
+Related: [nasdaq-totalview-itch](nasdaq-totalview-itch.md), [itch-message-catalog](itch-message-catalog.md), [itch-order-and-trade-messages](itch-order-and-trade-messages.md).

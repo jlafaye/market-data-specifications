@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # EOBI datagram structure, headers and data types
 
-Source: `raw/T7_EOBI_Manual_v.8.0.4.pdf` §7 (pp.28–34), §8.2 (pp.38–40). Protocol overview: [[eurex-t7-eobi]].
+Source: `raw/T7_EOBI_Manual_v.8.0.4.pdf` §7 (pp.28–34), §8.2 (pp.38–40). Protocol overview: [eurex-t7-eobi](eurex-t7-eobi.md).
 
 ## Datagram
 Each UDP datagram = **Packet Header** (32 bytes) followed by one or more messages; a datagram holds updates for **one product only**. A datagram contains one *atomic unit of work* from the matching engine; if it does not fit in one datagram it is split: the first packet header has `CompletionIndicator = 0` (Incomplete) and the last has `1` (Complete). Repeating groups are never cut across datagrams.
@@ -46,7 +46,7 @@ Implied constants (not transmitted): `MsgType = U20`, `MDReportEvent = 0` (scope
 `BodyLen` @0 (2), `TemplateID` @2 (2), `MsgSeqNum` @4 (4) = 8 bytes; body starts at offset 8. In incremental messages `MsgSeqNum` is per product across message types; in snapshot messages it is per snapshot cycle (restarts at 0). `MsgSeqNum` is "Y" in all message types except Heartbeat, where it is "U".
 
 ## Implied constants
-Each layout carries "implied message constants" that are *not* transmitted: `MsgType` (FIX 35), `MarketDataType` (28842), `MDUpdateAction` (279), `SecurityIDSource = M` (Marketplace). See [[eobi-message-catalog]].
+Each layout carries "implied message constants" that are *not* transmitted: `MsgType` (FIX 35), `MarketDataType` (28842), `MDUpdateAction` (279), `SecurityIDSource = M` (Marketplace). See [eobi-message-catalog](eobi-message-catalog.md).
 
 ## IP header classification (App. A.6, p.93)
 EOBI marks packets using the IPv4 TOS field (RFC 2474 pool 2, local use): TOS `0x1C` Execution Summary; `0x2C` improved bid/ask spread; `0x3C` Execution Summary leading to improved spread; `0x4C` widened spread; `0x5C` Execution Summary leading to widened spread.

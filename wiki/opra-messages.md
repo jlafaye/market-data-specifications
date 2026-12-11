@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # OPRA message formats, fields and enums
 
-Source: `raw/OPRA_Pillar_Output_Specification.pdf` §4-7 (pp.17-65), App. E (pp.84-85). Framing and block header: [[opra-pillar]]. Lengths below are as printed in the spec tables (they include the 12-byte header).
+Source: `raw/OPRA_Pillar_Output_Specification.pdf` §4-7 (pp.17-65), App. E (pp.84-85). Framing and block header: [opra-pillar](opra-pillar.md). Lengths below are as printed in the spec tables (they include the 12-byte header).
 
 ## Message header (12 bytes, §4 p.17)
 `Participant ID` (1, ASCII), `Message Category` (1), `Message Type` (1), `Message Indicator` (1), `Transaction ID` (4, reserved for internal use, ignore), `Participant Reference Number` (4, optional, may be 0). Length of all messages is fixed and given by Category (+ Indicator for quotes) except Administrative (`C`) which adds a 2-byte `Message Data Length` (§4 p.17).
@@ -58,10 +58,10 @@ Letter encodes (best bid: no change / quote is best / appendage / none) x (best 
 
 ### Other
 - Trading Session Identifier (§7.35): `0` regular, `1` extended.
-- Session Indicator (§7.31 / §3.05.5): see [[opra-pillar]].
+- Session Indicator (§7.31 / §3.05.5): see [opra-pillar](opra-pillar.md).
 - Price/size fields: signed 4-byte (long quote, `a`, `f`), unsigned 2-byte (short quote). Bid size and price both zero = cancel of previous quote; a Zero Quote is price 0 size 0.
 - Test symbols reserved (§7.30 p.62): CTA `ATEST CBO CBX CTEST IGZ MTEST NTEST PTEST ZBZX ZEXIT ZIEXT ZTEST ZTST ZVV ZXIET ZZK`, `01A`-`12A` etc.; Nasdaq `ZAZZT ZBZZT ZCZZT ZJZZT ZVZZC ZVZZT ZWZZT ZXZZT`.
 
 Not ingested: §8 field-appearance matrix (pp.66-72), App. B symbol-to-line distribution, rest of App. D.
 
-Related: [[opra-pillar]], [[opra-pillar-output-spec-6-4c]].
+Related: [opra-pillar](opra-pillar.md), [opra-pillar-output-spec-6-4c](sources/opra-pillar-output-spec-6-4c.md).

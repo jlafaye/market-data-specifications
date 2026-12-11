@@ -10,7 +10,7 @@ updated: 2026-12-10
 
 Summary of the book-maintenance rules the two specifications state (not an implementation). Interpretation beyond the quoted rules is marked *(inference)*.
 
-## ITCH 5.0 ([[itch-order-and-trade-messages]])
+## ITCH 5.0 ([itch-order-and-trade-messages](itch-order-and-trade-messages.md))
 1. Map `Stock Locate` → symbol from Stock Directory `R` at start of day. Only `A`/`F` orders are on the displayed book.
 2. `A`/`F`: insert by `Order Reference Number` (side, shares, price).
 3. `E` / `C` / `X`: subtract shares (cumulative); at 0 remove. `E` executes at the order's price; `C` at its own `Execution Price`. `C` with `Printable = N` must be ignored for volume/time-and-sales.
@@ -18,7 +18,7 @@ Summary of the book-maintenance rules the two specifications state (not an imple
 5. `P`, `Q`, `B`, `I`, `N`, `O`: no effect on the displayed book. For time-and-sales/volume use `E`, `C`(printable), `P`, `Q`, minus `B` breaks.
 6. End of day: `E` (end of system hours) still allows `B` and `D`; `C` is the last message.
 
-## EOBI 8.0 ([[eobi-order-book-messages]], [[eobi-snapshot-and-recovery]])
+## EOBI 8.0 ([eobi-order-book-messages](eobi-order-book-messages.md), [eobi-snapshot-and-recovery](eobi-snapshot-and-recovery.md))
 1. Instrument reference from T7 RDI/RDF, plus Add Complex Instrument for intraday-created complex instruments.
 2. Initial book from the snapshot channel; apply incrementals with `MsgSeqNum > LastMsgSeqNumProcessed`.
 3. Order Add: insert keyed by `(SecurityID, Side, TrdRegTSTimePriority)`.
@@ -29,4 +29,4 @@ Summary of the book-maintenance rules the two specifications state (not an imple
 8. Auctions: depth is not published for derivatives; track Auction BBO / Clearing Price; on return to continuous trading the whole visible book is re-published in zig-zag order, with no explicit clear message for previous BBO/clearing prices.
 9. Synthetic (implied) prices are not published; derive them from the visible books of related instruments (futures spreads, IPS) if needed.
 
-Both feeds are order-by-order, so price levels are derived by aggregating orders at a price. See [[itch-vs-eobi-comparison]].
+Both feeds are order-by-order, so price levels are derived by aggregating orders at a price. See [itch-vs-eobi-comparison](itch-vs-eobi-comparison.md).

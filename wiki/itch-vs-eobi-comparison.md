@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # Nasdaq TotalView-ITCH 5.0 vs Eurex/Xetra T7 EOBI 8.0
 
-Both are full-depth, order-level, binary feeds. Details: [[nasdaq-totalview-itch]], [[eurex-t7-eobi]].
+Both are full-depth, order-level, binary feeds. Details: [nasdaq-totalview-itch](nasdaq-totalview-itch.md), [eurex-t7-eobi](eurex-t7-eobi.md).
 
 | Aspect | ITCH 5.0 | EOBI 8.0 |
 |---|---|---|
@@ -36,4 +36,4 @@ Both are full-depth, order-level, binary feeds. Details: [[nasdaq-totalview-itch
 | Synthetic/implied pricing | n/a | derive from book; Execution Summary flags `ImpliedTrade`; implied-capable instruments in reference data |
 | Session/state | System Event, Trading Action, Operational Halt, Reg SHO, MWCB | Product/Instrument State Change (+ mass), many auction and halt states |
 
-Practical consequence: an ITCH book builder keys by order reference and mutates quantity; an EOBI book builder keys by priority timestamp and must re-key on Order Modify. See [[order-book-reconstruction]].
+Practical consequence: an ITCH book builder keys by order reference and mutates quantity; an EOBI book builder keys by priority timestamp and must re-key on Order Modify. See [order-book-reconstruction](order-book-reconstruction.md).

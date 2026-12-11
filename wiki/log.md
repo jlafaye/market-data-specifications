@@ -28,3 +28,7 @@ Append-only. Format: `## [YYYY-MM-DD] <ingest|query|lint> | <title>`
 - Source: raw/BATS_Europe_TRF_BOE2_Specification.pdf (79 pp; skipped bitfield maps, most optional fields, port attributes, quote and session response tables).
 - Created: cboe-trf-boe-2, sources/cboe-trf-boe-2-spec. Updated: index.md, timestamp-resolution-comparison.
 - Note: order-entry/trade-reporting protocol, not market data; PITCH (where reported trades are published) is not in the sources.
+
+## [2026-12-11] lint | Wikilinks converted to GitHub-compatible relative links
+- Replaced all `[[page]]` links (152) with `[page](page.md)` / `[page](../page.md)` across wiki/; no broken targets found.
+- Updated CLAUDE.md page convention accordingly.
